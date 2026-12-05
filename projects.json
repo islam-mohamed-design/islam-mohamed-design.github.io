@@ -94,7 +94,8 @@
       "assets/11-dr-mohamed-sayed-11-52e0449f.jpg",
       "assets/12-dr-mohamed-sayed-12-916936cf.jpg",
       "assets/13-dr-mohamed-sayed-13-87c5538e.jpg",
-      "assets/14-dr-mohamed-sayed-14-3c12b827.jpg"
+      "assets/14-dr-mohamed-sayed-14-3c12b827.jpg",
+      "assets/dr-mohamed-sayed-15-93bb59bf.jpg"
     ],
     "number": "06"
   },
@@ -123,7 +124,9 @@
       "assets/zain-el-demashqy-03-e5bdcb23.jpg",
       "assets/zain-el-demashqy-04-aea7f971.jpg",
       "assets/zain-el-demashqy-05-11059436.jpg",
-      "assets/zain-el-demashqy-06-473191f6.jpg"
+      "assets/zain-el-demashqy-06-473191f6.jpg",
+      "assets/zain-el-demashqy-07-8460e08f.jpg",
+      "assets/zain-el-demashqy-08-bd58e6ed.jpg"
     ],
     "number": "08"
   },
@@ -165,7 +168,10 @@
       "assets/banoon-02-4e028ec6.jpg",
       "assets/banoon-01-2f948f1c.jpg",
       "assets/5-banoon-04-9c5d3983.jpg",
-      "assets/6-banoon-05-0bd048ad.jpg"
+      "assets/6-banoon-05-0bd048ad.jpg",
+      "assets/banoon-06-cbdd444f.jpg",
+      "assets/banoon-07-653de84e.jpg",
+      "assets/banoon-08-e9252c8c.jpg"
     ],
     "number": "11"
   },
@@ -536,6 +542,51 @@
       "assets/lo2ma-04-d78c22ad.jpg",
       "assets/lo2ma-05-da029070.jpg",
       "assets/lo2ma-06-f1de81db.jpg"
+    ]
+  },
+  {
+    "id": "avimira",
+    "title": "Avimira Clinics",
+    "tag": "عيادات طبية",
+    "category": "health",
+    "images": [
+      "assets/avimira-01-c154a19d.jpg"
+    ]
+  },
+  {
+    "id": "bb-plaza",
+    "title": "BB Plaza Café",
+    "tag": "كافيهات",
+    "category": "food",
+    "images": [
+      "assets/bb-plaza-01-998684a8.jpg",
+      "assets/bb-plaza-02-68961c28.jpg",
+      "assets/bb-plaza-03-4b7d76a5.jpg",
+      "assets/bb-plaza-04-ab4f0204.jpg",
+      "assets/bb-plaza-05-e4ebe6fb.jpg"
+    ]
+  },
+  {
+    "id": "lin-sweets",
+    "title": "حلواني لين",
+    "tag": "حلويات",
+    "category": "food",
+    "images": [
+      "assets/lin-sweets-01-831a8ff5.jpg"
+    ]
+  },
+  {
+    "id": "majles-jaddy",
+    "title": "مجلس جدي",
+    "tag": "مطاعم وكافيهات",
+    "category": "food",
+    "images": [
+      "assets/majles-jaddy-01-0b915784.jpg",
+      "assets/majles-jaddy-02-7bde7258.jpg",
+      "assets/majles-jaddy-03-2613f3c7.jpg",
+      "assets/majles-jaddy-04-bbe9a699.jpg",
+      "assets/majles-jaddy-05-762d2bf2.jpg",
+      "assets/majles-jaddy-06-5609752a.jpg"
     ]
   },
   {
