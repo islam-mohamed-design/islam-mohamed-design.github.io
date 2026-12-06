@@ -154,3 +154,22 @@ dialog::backdrop{background:#05030ae6;backdrop-filter:blur(14px)}
 @media(prefers-reduced-motion:reduce){
   .reveal-card,.rv{opacity:1!important;transform:none!important;filter:none!important}
 }
+
+/* ===== v3 part 2: kill leftover lime tints, retune the LED clock ===== */
+.project-visual:after{background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#a78bfa26,transparent 65%)}
+.filters button:before{background:#a78bfa1f}
+.circle-contact:hover{box-shadow:0 0 0 12px #a78bfa24,0 0 50px #a78bfa44}
+.hero h1 .stroke path{stroke:url(#none);stroke:#a78bfa;filter:drop-shadow(0 0 8px #a78bfa99)}
+.island-shell{background:linear-gradient(180deg,#ffffff12,transparent 45%),linear-gradient(165deg,#241a3ad9,#0a0613ee);box-shadow:0 18px 48px #0009,0 3px 18px #a78bfa24,inset 0 1px 0 #ffffff2b,inset 0 -1px 0 #00000073}
+.island-shell:before{background:linear-gradient(140deg,#a78bfa8c,#ffffff33 30%,#ffffff0d 55%,#a78bfa55 88%)}
+.island-shell:after{background:radial-gradient(65% 130% at 50% -25%,#a78bfa3d,transparent 62%)}
+.island-shine:before{background:linear-gradient(100deg,transparent,#ffffff12 42%,#a78bfa2e 58%,transparent)}
+.is-open .island-shell:before{background:linear-gradient(140deg,#a78bfaa6,#ffffff3d 30%,#ffffff10 55%,#a78bfa66 88%)}
+.island-mark i,.mark-lg i{box-shadow:0 0 8px #a78bfacc}
+.welcome-island:hover .island-close{color:#c4b5fd;border-color:#a78bfa66}
+.seg{fill:#a78bfa1a}
+.seg.on{fill:#c4b5fd;filter:drop-shadow(0 0 7px #a78bfad9)}
+.led-colon rect{fill:#c4b5fd;filter:drop-shadow(0 0 6px #a78bfad9)}
+.led-period{color:#c4b5fd;border-color:#a78bfa55;text-shadow:0 0 10px #a78bfa99}
+.led-drow span{color:#ded3ff;text-shadow:0 0 10px #a78bfa66}
+.clock-panel{box-shadow:0 30px 70px -40px #000,0 0 60px -30px #7c3aed55,inset 0 1px 0 #ffffff10}
