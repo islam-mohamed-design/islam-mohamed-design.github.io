@@ -52,6 +52,10 @@
   #projects.rail .project-card{flex:0 0 76vw}
   #projects.rail .project-card .project-visual{height:min(96vw,430px)}
   .rail-btn{width:36px;height:36px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    justify-content:flex-start;padding-bottom:6px}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:0 0 auto}
   .clients{padding-block:64px 0}
   .logo-wall{grid-template-columns:repeat(2,1fr);gap:9px}
   .logo-plate{padding:16px 8px;font-size:13px}
