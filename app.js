@@ -2,6 +2,10 @@ let projects = [];
 
 const grid=document.querySelector('#projects'),pd=document.querySelector('#project-dialog'),lb=document.querySelector('#lightbox');
 let selected=null,index=0;
+/* Image warming: keep the current and neighbouring lightbox images in cache so switching is instant */
+const warmed=new Set();
+function preload(src){if(!src||warmed.has(src))return;warmed.add(src);const im=new Image();im.decoding='async';im.src=src;if(im.decode){im.decode().catch(()=>{})}}
+function warmAround(){const n=selected.images.length;if(!n)return;preload(selected.images[index]);for(let k=1;k<=2;k++){preload(selected.images[(index+k)%n]);preload(selected.images[(index-k+n)%n])}}
 function render(filter='all'){
  const visible=projects.filter(p=>!p.video&&(filter==='all'||p.category===filter));
  grid.replaceChildren(...visible.map(p=>{
@@ -17,9 +21,12 @@ function openProject(p){selected=p;document.querySelector('#project-name').textC
  const g=document.querySelector('#gallery-grid');g.replaceChildren(...p.images.map((src,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','تكبير تصميم '+(i+1)+' من '+p.title);const img=document.createElement('img');img.src=src;img.alt='تصميم '+(i+1)+' من أعمال '+p.title;img.loading='lazy';b.append(img);b.addEventListener('click',()=>{index=i;showImage();lb.showModal()});return b}));
  if(motionOK())g.querySelectorAll('button').forEach((btn,i)=>{btn.classList.add('g-item');btn.style.setProperty('--gd',Math.min(i*40,480)+'ms')});
  addComparison(p,g);
+ if(p.images.length){preload(p.images[0]);preload(p.images[1]);preload(p.images[2]);
+  const rest=p.images.slice(3);const idle=window.requestIdleCallback||(f=>setTimeout(f,150));
+  const step=()=>{rest.splice(0,2).forEach(preload);if(rest.length)idle(step)};idle(step)}
  pd.showModal();pd.scrollTop=0;document.body.classList.add('modal-open');
 }
-function showImage(){const img=document.querySelector('#lightbox-image');if(motionOK()){img.classList.remove('swap');void img.offsetWidth;img.classList.add('swap')}img.src=selected.images[index];img.alt='تصميم '+(index+1)+' من أعمال '+selected.title;document.querySelector('#image-count').textContent=(index+1)+' / '+selected.images.length}
+function showImage(){const img=document.querySelector('#lightbox-image');img.decoding='async';if(motionOK()){img.classList.remove('swap');void img.offsetWidth;img.classList.add('swap')}img.src=selected.images[index];img.alt='تصميم '+(index+1)+' من أعمال '+selected.title;document.querySelector('#image-count').textContent=(index+1)+' / '+selected.images.length;warmAround()}
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});render(b.dataset.filter)}));
 document.querySelector('.close-dialog').onclick=()=>pd.close();pd.addEventListener('close',()=>document.body.classList.remove('modal-open'));document.querySelector('.close-lightbox').onclick=()=>lb.close();
 document.querySelector('.image-prev').onclick=()=>{index=(index-1+selected.images.length)%selected.images.length;showImage()};document.querySelector('.image-next').onclick=()=>{index=(index+1)%selected.images.length;showImage()};
