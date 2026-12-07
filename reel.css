@@ -1,0 +1,62 @@
+/* ===== reel layout v1: horizontal perspective rail + client wall ===== */
+
+/* the work grid becomes a horizontal, draggable, snapping rail */
+#projects.rail{
+  display:flex;flex-wrap:nowrap;gap:24px;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;scroll-padding-inline:0;
+  padding:16px 2px 30px;margin-inline:-2px;
+  perspective:1700px;perspective-origin:50% 45%;
+  cursor:grab;overscroll-behavior-x:contain;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+#projects.rail::-webkit-scrollbar{display:none}
+#projects.rail.dragging{cursor:grabbing;scroll-snap-type:none}
+#projects.rail .project-card{
+  flex:0 0 clamp(248px,28vw,352px);scroll-snap-align:center;
+  transform-origin:50% 50%;
+  transition:transform .38s cubic-bezier(.22,1,.36,1),filter .5s;
+}
+#projects.rail .project-card.reveal-card,
+#projects.rail .project-card.reveal-card.is-visible{
+  transform:perspective(1700px) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+}
+#projects.rail .project-card .project-visual{height:clamp(300px,33vw,420px)}
+#projects.rail .project-card:hover{transform:perspective(1700px) rotateY(var(--ry,0deg)) scale(var(--sc,1)) translateY(-6px)}
+
+/* rail controls: counter, progress, prev/next */
+.rail-bar{display:flex;align-items:center;gap:14px;margin:22px 0 2px;direction:ltr}
+.rail-count{font-size:11px;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rail-track{flex:1;height:2px;background:#ffffff14;border-radius:2px;overflow:hidden}
+.rail-fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#c4b5fd);border-radius:2px;will-change:transform}
+.rail-btn{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff1f;background:#ffffff0a;color:#efe9ff;
+  font-size:16px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:.25s;flex:0 0 auto}
+.rail-btn:hover{background:#a78bfa;color:#12061f;border-color:transparent}
+.rail-btn:disabled{opacity:.3;cursor:default}
+.rail-btn:disabled:hover{background:#ffffff0a;color:#efe9ff;border-color:#ffffff1f}
+
+/* client wall */
+.clients{padding-block:96px 0}
+.logo-wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:12px;margin-top:28px}
+.logo-plate{display:grid;place-items:center;padding:22px 12px;border-radius:16px;
+  border:1px solid #ffffff12;background:linear-gradient(160deg,#ffffff0a,#ffffff03);
+  color:#e9e2ff;font-weight:700;font-size:15px;text-align:center;line-height:1.4;
+  transition:transform .3s,border-color .3s,background .3s,box-shadow .3s}
+.logo-plate:hover{border-color:#a78bfa66;background:linear-gradient(160deg,#a78bfa22,#ffffff05);
+  color:#fff;transform:translateY(-3px);box-shadow:0 18px 40px -22px #7c3aed}
+.logo-plate small{display:block;font-size:9px;font-weight:400;letter-spacing:.16em;color:var(--muted);margin-top:7px}
+
+@media(max-width:700px){
+  #projects.rail{gap:14px;padding:10px 2px 24px;perspective:1100px}
+  #projects.rail .project-card{flex:0 0 76vw}
+  #projects.rail .project-card .project-visual{height:min(96vw,430px)}
+  .rail-btn{width:36px;height:36px}
+  .clients{padding-block:64px 0}
+  .logo-wall{grid-template-columns:repeat(2,1fr);gap:9px}
+  .logo-plate{padding:16px 8px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  #projects.rail .project-card{transition:none}
+  #projects.rail .project-card.reveal-card,
+  #projects.rail .project-card.reveal-card.is-visible{transform:none}
+}
