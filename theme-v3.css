@@ -203,3 +203,11 @@ dialog::backdrop{background:#05030ae6;backdrop-filter:blur(14px)}
 .clock-tz{margin:0 auto 10px;text-align:center;font:9px/1 Arial,sans-serif;letter-spacing:2.5px;color:#9d92bd}
 .clock-tz span{font-family:Cairo,Arial,sans-serif;font-size:11px;letter-spacing:0;color:#c4b5fd;font-weight:700}
 @media(max-width:700px){.clock-tz{margin-bottom:8px;font-size:8px;letter-spacing:2px}.clock-tz span{font-size:10px}}
+
+/* ---- Al-Korba Coffee feature section ---- */
+.alkorba{padding-block:95px}
+.alkorba-grid{columns:3;column-gap:20px}
+.alkorba-grid figure{margin:0 0 20px;break-inside:avoid;border-radius:16px;overflow:hidden;border:1px solid var(--line-soft);background:#120a22;box-shadow:0 26px 60px -42px #000}
+.alkorba-grid img{display:block;width:100%;height:auto}
+@media(max-width:900px){.alkorba-grid{columns:2;column-gap:14px}.alkorba-grid figure{margin-bottom:14px;border-radius:13px}}
+@media(max-width:520px){.alkorba-grid{columns:2;column-gap:10px}.alkorba-grid figure{margin-bottom:10px;border-radius:11px}.alkorba{padding-block:65px}}

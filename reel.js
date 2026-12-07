@@ -126,6 +126,7 @@
 
   /* ---------- client wall ---------- */
   const clients = [
+    ['بن الكوربة', 'COFFEE'],
     ['بنون كلينك', 'BANOON CLINIC'],
     ['Avimira Clinics', 'HEALTH'],
     ['صيدلية د. محمد سيد', 'PHARMACY'],
