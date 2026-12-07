@@ -175,3 +175,31 @@ dialog::backdrop{background:#05030ae6;backdrop-filter:blur(14px)}
 .led-period{color:#c4b5fd;border-color:#a78bfa55;text-shadow:0 0 10px #a78bfa99}
 .led-drow span{color:#ded3ff;text-shadow:0 0 10px #a78bfa66}
 .clock-panel{box-shadow:0 30px 70px -40px #000,0 0 60px -30px #7c3aed55,inset 0 1px 0 #ffffff10}
+
+/* ---- CV link in the nav (visible on desktop and mobile) ---- */
+.topbar nav a.nav-cv{display:inline-flex;align-items:center;gap:6px}
+.topbar nav a.nav-cv span{font-size:11px;color:#c4b5fd;line-height:1}
+@media(max-width:760px){
+  .topbar{gap:8px}
+  .topbar nav{padding:3px;gap:1px}
+  .topbar nav a{padding:6px 8px;font-size:9px}
+  .topbar nav a.nav-cv{display:inline-flex}
+  .topbar nav a.nav-cv span{font-size:9px}
+  .nav-contact{padding:6px 9px;font-size:8.5px}
+}
+@media(max-width:420px){
+  .brand small{display:none}
+  .topbar nav a{padding:6px 6px;font-size:8.5px}
+  .topbar nav a.nav-cv{display:inline-flex}
+  .nav-contact{padding:6px 8px;font-size:8px}
+  .nav-contact span{display:none}
+}
+@media(max-width:360px){
+  .topbar nav a:last-child{display:inline-flex}
+  .topbar nav a{padding:5px 5px;font-size:8px}
+}
+
+/* ---- clock: visible timezone label ---- */
+.clock-tz{margin:0 auto 10px;text-align:center;font:9px/1 Arial,sans-serif;letter-spacing:2.5px;color:#9d92bd}
+.clock-tz span{font-family:Cairo,Arial,sans-serif;font-size:11px;letter-spacing:0;color:#c4b5fd;font-weight:700}
+@media(max-width:700px){.clock-tz{margin-bottom:8px;font-size:8px;letter-spacing:2px}.clock-tz span{font-size:10px}}
