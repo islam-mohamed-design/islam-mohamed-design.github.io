@@ -52,7 +52,7 @@ body{
 
 /* timeline */
 .cv-timeline{display:grid;gap:14px}
-.cv-job{padding:14px 16px;border-radius:14px;background:#ffffff05;border:1px solid var(--line);border-right:2px solid #a78bfa}
+.cv-job{padding:14px 16px;border-radius:14px;background:#ffffff05;border:1px solid var(--line);border-inline-start:2px solid #a78bfa}
 .cv-job-top{display:flex;justify-content:space-between;gap:12px;margin:0 0 3px;font-size:14px}
 .cv-job-top span{color:var(--muted);font-size:11.5px;white-space:nowrap}
 .cv-job-co{margin:0 0 6px;font-size:12px;color:var(--accent-2)}
@@ -82,15 +82,22 @@ body{
   .cv-top,.cv-hint,.cv-back{display:none!important}
   .cv-sheet{max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#fff;backdrop-filter:none}
   .cv-head{border-color:#dcdce6}
-  .cv-id h1{font-size:22pt}
-  .cv-role{color:#5b21b6}
+  .cv-id h1{font-size:24pt}
+  .cv-role{color:#5b21b6;font-size:12pt}
   .cv-summary,.cv-job ul,.cv-clients{color:#2a2a36}
-  .cv-body{grid-template-columns:1fr 200px;gap:16pt;padding-top:14pt}
-  .cv-block{break-inside:avoid;margin-bottom:14pt}
-  .cv-block h2{color:#12121a;font-size:9pt}
-  .cv-job{background:#f7f5ff;border-color:#dcdce6;border-right-color:#6d28d9}
-  .cv-chips li{background:#f3f0ff;border-color:#dcdce6;color:#2a2a36;font-size:8.5pt;padding:4px 8px}
+  .cv-body{grid-template-columns:1fr 210px;gap:16pt;padding-top:14pt}
+  .cv-block{break-inside:avoid;margin-bottom:15pt}
+  .cv-block h2{color:#12121a;font-size:9.5pt}
+  .cv-job{background:#f7f5ff;border-color:#dcdce6;border-inline-start-color:#6d28d9}
+  .cv-chips li{background:#f3f0ff;border-color:#dcdce6;color:#2a2a36;font-size:9pt;padding:4px 9px}
   .cv-foot{border-color:#dcdce6;color:#5b5b6b}
+  .cv-contact b{color:#12121a}
+  .cv-contact li{font-size:10.5pt;border-color:#e6e6ee}
+  .cv-contact span{color:#5b5b6b}
+  .cv-job-top{font-size:11.5pt}
+  .cv-job-co{font-size:10.5pt}
+  .cv-clients{font-size:10.5pt;line-height:1.95}
+  .cv-head{padding-bottom:20pt}
   .empty{border-color:#b9b3d4;color:#7a748f}
   a{color:#5b21b6;text-decoration:none}
 }
