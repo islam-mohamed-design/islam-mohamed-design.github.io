@@ -147,9 +147,11 @@ dialog::backdrop{background:#05030ae6;backdrop-filter:blur(14px)}
 @media(max-width:700px){
   .projects{gap:26px}
   .project-visual{border-radius:16px}
+  .topbar{gap:13px}
   .topbar nav{padding:4px;gap:2px}
-  .topbar nav a{padding:7px 12px;font-size:10px}
-  .nav-contact{padding:7px 11px;font-size:9px}
+  .topbar nav a{padding:7px 9px;font-size:9.5px}
+  .nav-contact{padding:7px 9px;font-size:9px}
+  .nav-contact span{margin-right:5px}
 }
 @media(prefers-reduced-motion:reduce){
   .reveal-card,.rv{opacity:1!important;transform:none!important;filter:none!important}
