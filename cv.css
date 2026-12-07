@@ -1,0 +1,105 @@
+/* ===== CV page — same violet glass language as the site ===== */
+:root{
+  --bg:#0a0613; --ink:#f3efff; --muted:#a79ec4; --accent:#a78bfa; --accent-2:#c4b5fd;
+  --line:#ffffff14; --glass:linear-gradient(160deg,#ffffff0b,#ffffff03);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 600px at 85% -10%,#7c3aed33,transparent 60%),
+    radial-gradient(700px 500px at 10% 10%,#4c1d9526,transparent 60%),
+    var(--bg);
+  color:var(--ink); font-family:Cairo,Arial,sans-serif; line-height:1.75;
+  min-height:100vh; padding:0 20px 60px;
+}
+
+/* top bar */
+.cv-top{max-width:900px;margin:0 auto;padding:22px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.cv-back,.cv-dl{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13px;font-weight:700;
+  padding:10px 16px;border-radius:999px;transition:.25s}
+.cv-back{color:var(--muted);border:1px solid var(--line);background:#ffffff06}
+.cv-back:hover{color:var(--ink);border-color:#a78bfa66}
+.cv-dl{color:#12061f;background:linear-gradient(140deg,#a78bfa,#7c3aed);box-shadow:0 14px 34px -16px #7c3aed}
+.cv-dl:hover{filter:brightness(1.08)}
+
+/* sheet */
+.cv-sheet{
+  max-width:900px;margin:14px auto 0;padding:38px 40px 30px;border-radius:26px;
+  background:var(--glass);border:1px solid var(--line);
+  box-shadow:0 40px 90px -50px #000, inset 0 1px 0 #ffffff12;
+  backdrop-filter:blur(14px);
+}
+
+/* head */
+.cv-head{display:grid;grid-template-columns:1fr 260px;gap:28px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.cv-eyebrow{margin:0 0 8px;font-size:10px;letter-spacing:.22em;color:var(--accent-2);font-weight:700}
+.cv-id h1{margin:0;font-size:34px;line-height:1.3;letter-spacing:-.01em}
+.cv-role{margin:6px 0 12px;font-size:15px;color:var(--accent-2);font-weight:600}
+.cv-summary{margin:0;font-size:13.5px;color:#cfc6e8}
+.cv-contact{list-style:none;margin:0;padding:0;display:grid;gap:9px;align-content:start}
+.cv-contact li{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;border-bottom:1px dashed #ffffff0f;padding-bottom:7px}
+.cv-contact span{color:var(--muted);font-size:11px;letter-spacing:.04em}
+.cv-contact b{font-weight:600;color:#efe9ff;text-align:left;direction:ltr}
+.cv-contact a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid #a78bfa44}
+
+/* body */
+.cv-body{display:grid;grid-template-columns:1fr 268px;gap:34px;padding-top:26px}
+.cv-block{margin-bottom:26px}
+.cv-block h2{margin:0 0 12px;font-size:13px;letter-spacing:.16em;color:#fff;font-weight:800;
+  display:flex;align-items:center;gap:10px}
+.cv-block h2:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#a78bfa55,transparent)}
+
+/* timeline */
+.cv-timeline{display:grid;gap:14px}
+.cv-job{padding:14px 16px;border-radius:14px;background:#ffffff05;border:1px solid var(--line);border-right:2px solid #a78bfa}
+.cv-job-top{display:flex;justify-content:space-between;gap:12px;margin:0 0 3px;font-size:14px}
+.cv-job-top span{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.cv-job-co{margin:0 0 6px;font-size:12px;color:var(--accent-2)}
+.cv-job ul{margin:0;padding-inline-start:18px;font-size:12.5px;color:#cfc6e8}
+.cv-hint{margin:4px 0 0;font-size:11px;color:var(--muted)}
+
+/* side */
+.cv-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cv-chips li{font-size:11.5px;padding:7px 12px;border-radius:999px;background:#ffffff08;border:1px solid var(--line);color:#e8e1ff}
+.cv-clients{margin:0;font-size:12px;color:#bdb3d8;line-height:2}
+
+/* footer */
+.cv-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:8px;padding-top:18px;
+  border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.cv-foot a{color:var(--accent-2);text-decoration:none}
+
+/* unfilled slots — obvious while the CV has not arrived yet */
+.empty{color:#8f86ab;font-style:italic;border:1px dashed #a78bfa55;border-radius:10px;padding:2px 8px}
+.cv-job.empty{border-style:dashed}
+.cv-summary.empty{display:inline-block}
+
+/* ---------- print / PDF: A4, light, no chrome ---------- */
+@page{size:A4;margin:14mm 13mm}
+@media print{
+  :root{--ink:#12121a;--muted:#5b5b6b;--line:#dcdce6;--accent:#6d28d9;--accent-2:#5b21b6}
+  body{background:#fff;color:#12121a;padding:0;font-size:10.5pt}
+  .cv-top,.cv-hint,.cv-back{display:none!important}
+  .cv-sheet{max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#fff;backdrop-filter:none}
+  .cv-head{border-color:#dcdce6}
+  .cv-id h1{font-size:22pt}
+  .cv-role{color:#5b21b6}
+  .cv-summary,.cv-job ul,.cv-clients{color:#2a2a36}
+  .cv-body{grid-template-columns:1fr 200px;gap:16pt;padding-top:14pt}
+  .cv-block{break-inside:avoid;margin-bottom:14pt}
+  .cv-block h2{color:#12121a;font-size:9pt}
+  .cv-job{background:#f7f5ff;border-color:#dcdce6;border-right-color:#6d28d9}
+  .cv-chips li{background:#f3f0ff;border-color:#dcdce6;color:#2a2a36;font-size:8.5pt;padding:4px 8px}
+  .cv-foot{border-color:#dcdce6;color:#5b5b6b}
+  .empty{border-color:#b9b3d4;color:#7a748f}
+  a{color:#5b21b6;text-decoration:none}
+}
+
+@media(max-width:720px){
+  body{padding:0 12px 40px}
+  .cv-sheet{padding:24px 18px;border-radius:18px}
+  .cv-head{grid-template-columns:1fr;gap:18px}
+  .cv-body{grid-template-columns:1fr;gap:8px}
+  .cv-id h1{font-size:26px}
+  .cv-top{flex-wrap:wrap}
+}
